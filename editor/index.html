@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Digital Dashboard — Visual Editor</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brandmark">DD</span><div><strong>Digital Dashboard</strong><small>Visual Editor · V0.2</small></div></div>
+  <div class="actions">
+    <select id="themeSelect" aria-label="Theme"><option value="midnight">Midnight</option><option value="classic">Classic</option><option value="amber">Amber</option></select>
+    <button id="importBtn" class="secondary">Import JSON</button><button id="exportBtn" class="secondary">Export JSON</button>
+    <button id="claudeBtn" class="primary">Generate Claude instructions</button>
+    <input type="file" id="importFile" accept="application/json" hidden>
+  </div>
+</header>
+<main class="app">
+  <aside class="left panel">
+    <h2>Components</h2><p class="muted">Add supported instruments to your layout.</p>
+    <div class="component-list">
+      <button data-add="speedometer">◉ <span>Speedometer</span><b>+</b></button>
+      <button data-add="tachometer">◉ <span>Tachometer</span><b>+</b></button>
+      <button data-add="fuel">▰ <span>Fuel level</span><b>+</b></button>
+      <button data-add="temperature">♨ <span>Temperature</span><b>+</b></button>
+      <button data-add="voltage">ϟ <span>Battery voltage</span><b>+</b></button>
+      <button data-add="indicator">◆ <span>Indicator</span><b>+</b></button>
+    </div>
+    <h2 class="layers-title">Layout elements</h2><div id="layers" class="layers"></div>
+    <div class="hint">Tip: select an instrument, then drag it on the canvas. Use the corner handle to resize.</div>
+  </aside>
+  <section class="workspace">
+    <div class="workspace-head"><div><strong>Dashboard preview</strong><small>Reference canvas · 1024 × 600</small></div><span class="live"><i></i> SIMULATION</span></div>
+    <div class="stage-wrap"><div id="stage" class="stage"></div></div>
+    <div class="statusbar"><span id="selectionStatus">No component selected</span><span>Preview data is simulated · Not connected to vehicle</span></div>
+  </section>
+  <aside class="right panel">
+    <h2>Properties</h2><p class="muted">Select an element to edit its appearance.</p>
+    <div id="emptyProps" class="empty">Select a dashboard component to edit its properties.</div>
+    <form id="props" hidden>
+      <label>Component type<input id="propType" disabled></label>
+      <label>Label<input id="propLabel" maxlength="24"></label>
+      <label>Data binding<select id="propData"></select></label>
+      <label>Accent color<input id="propColor" type="color"></label>
+      <div class="two"><label>Width (px)<input id="propW" type="number" min="80" max="700"></label><label>Height (px)<input id="propH" type="number" min="60" max="500"></label></div>
+      <div class="two"><label>X position<input id="propX" type="number" min="0" max="1023"></label><label>Y position<input id="propY" type="number" min="0" max="599"></label></div>
+      <div class="two"><label>Minimum<input id="propMin" type="number"></label><label>Maximum<input id="propMax" type="number"></label></div>
+      <button type="button" id="deleteBtn" class="danger">Remove component</button>
+    </form>
+    <div class="limits"><strong>Safe customization</strong><p>Only approved widget types, data bindings, dimensions, and colors are configurable. Hardware pins and sensor acquisition are outside this editor.</p></div>
+  </aside>
+</main>
+<div id="modal" class="modal" hidden><div class="modal-card"><div class="modal-head"><strong>Claude Code instructions</strong><button id="closeModal" class="iconbtn">✕</button></div><p class="muted">Copy this prompt into Claude Code together with the exported dashboard JSON.</p><textarea id="claudePrompt" rows="18" readonly></textarea><div class="modal-actions"><button id="copyPrompt" class="primary">Copy instructions</button></div></div></div>
+<script src="editor.js"></script>
+</body></html>

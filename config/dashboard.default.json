@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0",
+  "canvas": {
+    "width": 1024,
+    "height": 600
+  },
+  "theme": "midnight",
+  "widgets": [
+    {
+      "id": "speed-main",
+      "type": "speedometer",
+      "label": "SPEED",
+      "x": 365,
+      "y": 125,
+      "w": 290,
+      "h": 290,
+      "color": "#39D5FF",
+      "dataKey": "speedKmh",
+      "min": 0,
+      "max": 220
+    },
+    {
+      "id": "rpm-main",
+      "type": "tachometer",
+      "label": "RPM x1000",
+      "x": 35,
+      "y": 155,
+      "w": 260,
+      "h": 260,
+      "color": "#FF9F43",
+      "dataKey": "rpm",
+      "min": 0,
+      "max": 8000
+    },
+    {
+      "id": "fuel-main",
+      "type": "fuel",
+      "label": "FUEL",
+      "x": 760,
+      "y": 170,
+      "w": 190,
+      "h": 145,
+      "color": "#39D5FF",
+      "dataKey": "fuelPercent",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "id": "temp-main",
+      "type": "temperature",
+      "label": "COOLANT",
+      "x": 760,
+      "y": 340,
+      "w": 190,
+      "h": 145,
+      "color": "#FF7043",
+      "dataKey": "coolantC",
+      "min": 40,
+      "max": 130
+    },
+    {
+      "id": "volt-main",
+      "type": "voltage",
+      "label": "BATTERY",
+      "x": 390,
+      "y": 465,
+      "w": 240,
+      "h": 85,
+      "color": "#8CE99A",
+      "dataKey": "batteryV",
+      "min": 10,
+      "max": 16
+    },
+    {
+      "id": "turn-left",
+      "type": "indicator",
+      "label": "LEFT",
+      "x": 300,
+      "y": 45,
+      "w": 100,
+      "h": 55,
+      "color": "#8CE99A",
+      "dataKey": "leftIndicator"
+    },
+    {
+      "id": "turn-right",
+      "type": "indicator",
+      "label": "RIGHT",
+      "x": 625,
+      "y": 45,
+      "w": 100,
+      "h": 55,
+      "color": "#8CE99A",
+      "dataKey": "rightIndicator"
+    }
+  ]
+}

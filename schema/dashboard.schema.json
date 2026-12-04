@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Digital Dashboard Configuration",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "canvas",
+    "theme",
+    "widgets"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "canvas": {
+      "type": "object",
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "width": {
+          "const": 1024
+        },
+        "height": {
+          "const": 600
+        }
+      }
+    },
+    "theme": {
+      "enum": [
+        "midnight",
+        "classic",
+        "amber"
+      ]
+    },
+    "widgets": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "label",
+          "x",
+          "y",
+          "w",
+          "h",
+          "color",
+          "dataKey"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,32}$"
+          },
+          "type": {
+            "enum": [
+              "speedometer",
+              "tachometer",
+              "fuel",
+              "temperature",
+              "voltage",
+              "indicator"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 24
+          },
+          "x": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1023
+          },
+          "y": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 599
+          },
+          "w": {
+            "type": "integer",
+            "minimum": 80,
+            "maximum": 700
+          },
+          "h": {
+            "type": "integer",
+            "minimum": 60,
+            "maximum": 500
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9A-Fa-f]{6}$"
+          },
+          "dataKey": {
+            "enum": [
+              "speedKmh",
+              "rpm",
+              "fuelPercent",
+              "coolantC",
+              "batteryV",
+              "leftIndicator",
+              "rightIndicator",
+              "highBeam",
+              "oilPressure"
+            ]
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          }
+        }
+      }
+    }
+  }
+}
